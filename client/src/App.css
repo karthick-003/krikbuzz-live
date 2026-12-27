@@ -1,0 +1,51 @@
+/* * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+body { background: #0f172a; color: #f8fafc; }
+
+.app-shell { max-width: 480px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; background: #1e293b; }
+.scoreboard { position: sticky; top: 0; z-index: 10; background: #0f172a; padding: 14px 16px; border-bottom: 1px solid #334155; }
+.sb-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.badge-live { font-size: 12px; font-weight: 700; color: #22c55e; }
+.sb-actions { display: flex; gap: 6px; }
+.sb-main { display: flex; justify-content: space-between; align-items: center; }
+.sb-score { text-align: right; }
+.sb-score strong { display: block; font-size: 26px; color: #38bdf8; }
+.sb-score span { font-size: 13px; color: #94a3b8; }
+
+.main-content { flex: 1; padding: 14px; padding-bottom: 76px; overflow-y: auto; }
+.panel { display: flex; flex-direction: column; gap: 10px; }
+
+.ball-card { background: #0f172a; padding: 12px; border-radius: 10px; border-left: 4px solid #475569; }
+.ball-card.boundary { border-left-color: #22c55e; }
+.ball-card.wicket { border-left-color: #ef4444; background: #2a1215; }
+.ball-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.over-pill { background: #334155; padding: 2px 7px; border-radius: 6px; font-size: 12px; }
+.run-badge { font-weight: 800; background: #1e293b; padding: 3px 9px; border-radius: 99px; }
+.commentary { margin-top: 6px; font-size: 13px; color: #cbd5e1; line-height: 1.4; }
+
+.bucket-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+.bucket-btn { padding: 12px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; cursor: pointer; font-weight: 600; }
+.bucket-btn.active { border-color: #38bdf8; background: #0369a1; }
+
+.lb-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.lb-row { display: flex; justify-content: space-between; background: #0f172a; padding: 10px 14px; border-radius: 8px; }
+
+.chat-box { max-height: 55vh; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; background: #0f172a; padding: 12px; border-radius: 10px; }
+.chat-msg { font-size: 14px; }
+.inline-form { display: flex; gap: 6px; margin-top: 8px; }
+input { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; }
+
+.btn-primary { background: #0284c7; color: #fff; border: none; padding: 10px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+.btn-sm { background: #334155; color: #fff; border: none; padding: 5px 10px; border-radius: 6px; font-size: 12px; cursor: pointer; }
+.btn-link { background: none; border: none; color: #38bdf8; cursor: pointer; font-size: 13px; }
+.error-banner { background: #7f1d1d; color: #fecaca; padding: 8px 10px; border-radius: 6px; font-size: 13px; }
+.ai-answer, .status-msg { background: #0f172a; padding: 12px; border-radius: 8px; border: 1px solid #38bdf8; font-size: 14px; line-height: 1.4; }
+.empty-state, .hint { color: #94a3b8; font-size: 13px; text-align: center; padding: 16px 0; }
+
+.bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; display: grid; grid-template-columns: repeat(5, 1fr); background: #0f172a; border-top: 1px solid #334155; }
+.nav-btn { background: none; border: none; color: #94a3b8; padding: 12px 4px; font-size: 12px; font-weight: 600; cursor: pointer; }
+.nav-btn.active { color: #38bdf8; border-top: 2px solid #38bdf8; }
+
+.modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+.modal-card { background: #1e293b; padding: 20px; border-radius: 12px; width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 12px; }
+.auth-form { display: flex; flex-direction: column; gap: 10px; }
+.modal-footer { display: flex; justify-content: space-between; align-items: center; } */
