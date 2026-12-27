@@ -103,3 +103,12 @@ npm test
 1. **Zero-Loss Reconnect Replay:** Every ball is stored with a unique, strictly increasing `seq` per match. On reconnect (`/ws?matchId=demo&since=<lastSeq>`), the server sets `ws.isReplaying = true` and buffers concurrent live events into `ws.liveBuffer` while querying `SELECT * FROM balls WHERE match_id = \$1 AND seq > \$2 ORDER BY seq ASC`. Once missed rows finish streaming, `liveBuffer` is flushed deduplicated by `seq`.
 2. **Preventing AI Hallucinations:** The LLM never computes match totals from raw logs. Deterministic SQL queries compute exact batting, bowling, score, overs, and run rate figures first, and the LLM (`temperature: 0`) formats answers strictly from that JSON payload.
 3. **Scaling to 100,000 Fans:** Horizontally scale stateless WebSocket gateway nodes behind an L7 load balancer using **Redis Pub/Sub** for cross-instance fan-out and cache recent ball sequences in **Redis** to absorb mass-reconnect read spikes without overloading PostgreSQL.
+
+## 🔑 Test Logins
+- **Admin Account:** `admin@krikbuzz.live` / `admin123` (can trigger `POST /api/matches/:id/simulate`)
+- **Fan Account:** Register any new account via **Login / Join** (`POST /api/auth/signup`) to place over predictions, chat, and ask AI.
+
+## 🤖 AI Usage Log
+- **Architecture & Scaffolding:** Used AI assistant to design the WebSocket replay buffer (`ws.isReplaying` + `ws.liveBuffer`), SQL-grounded Q&A prompt structure, and automated Node test suite (`server/tests/contract.js`).
+- **Runtime AI Integration:** Uses Groq LLM (`llama-3.3-70b-versatile` / `openai/gpt-oss-120b`) for non-blocking 1-line ball commentary, pre-broadcast chat moderation (`HTTP 422`), and SQL-grounded match Q&A with deterministic fallbacks.
+
